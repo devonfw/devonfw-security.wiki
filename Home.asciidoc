@@ -32,7 +32,7 @@ Please note, although we do support OWASP Top 10, we do not consider it to be th
 :leveloffset: 0
 
 == Basic Requirements
-:leveloffset: 3
+:leveloffset: 2
 include::guide-security-quick-owasp-asvs[OWASP Application Security Verification Standard (ASVS) v3.0.1]
 
 <<<<
