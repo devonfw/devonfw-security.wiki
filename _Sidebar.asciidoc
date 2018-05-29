@@ -1,5 +1,5 @@
 === Application Security Quick Solution Guide
-link:home[Application Security Quick Solution Guide]
+link:home[Introduction]
 
 === Basic Requirements
 ** link:guide-security-quick-owasp-asvs[OWASP Application Security Verification Standard (ASVS) v3.0.1]
