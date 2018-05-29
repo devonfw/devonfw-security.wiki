@@ -1,0 +1,90 @@
+= Application Security Quick Solution Guide
+
+[preface]
+== Introduction
+*Mission*
+
+The purpose of this guide is to offer quick solutions for common application security issues for all applications based on the OASP platform. It's often the case that we need our systems to comply to certain sets of security requirements and standards. Each of these requirements needs to be understood, addressed and converted to code or project activity. We want this guide to prevent the wheel from being reinvented over and over again and to give clear hints and solutions to common security problems.
+
+*Is this guide for me?*
+
+All presented examples are based on the OASP Java and JavaScript platform. Projects using this platform can benefit and accelerate their activity by using this guide the most. Projects not using the OASP platform, but relying on the Spring framework, can still find plenty of working examples. Projects not using the Spring framework or Java language might still find it interesting to see what security requirements and standards are about.
+
+*NOTE*
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in http://www.ietf.org/rfc/rfc2119.txt[RFC 2119].
+
+We use the expression "secure by design" to indicate, that the solution to the requirement is covered by the OASP platform or language itself. It usually never means (unless stated otherwise), that the platform/language guarantees the requirement to be always satisfied. The developer can try to fight the frameworks or bypass the language features. "Secure by design" means, that the natural solution given by the environment mitigates the security threat.
+
+*Content*
+
+The entry point to this guide is based on the OWASP Application Security Verification Standard and the OWASP Top 10 list, as the compliance with these is a common project requirement we face today. 
+
+* link:guide-security-quick-owasp-asvs[OWASP Application Security Verification Standard (ASVS) v3.0.1]
+* link:guide-security-quick-owasp-top-10-2017[OWASP Top 10 2017]
+
+Please note, although we do support OWASP Top 10, we do not consider it to be the right tool for application security assurance. To name only one reason: no list limited to n items can be used as a base for a comprehensive security assurance plan. If in doubt, please refer to the OWASP ASVS standard instead.
+
+---
+:toc:
+
+:leveloffset: 0
+
+include::guide-security-quick-S1-Basic-Architecture-and-Design[S1 Basic Architecture and Design]
+
+<<<<
+
+include::guide-security-quick-S2-Basic-Authentication-Security[S2 Basic Authentication Security]
+
+<<<<
+
+include::guide-security-quick-S3-Basic-Session-Protection[S3-Basic Session Protection]
+
+<<<<
+
+include::guide-security-quick-S4-Basic-Access-Control[S4 Basic Access Control]
+
+<<<<
+
+include::guide-security-quick-S5-Basic-Input-Validation[S5 Basic Input Validation]
+
+<<<<
+
+include::guide-security-quick-S6-Basic-Cryptography[S6 Basic Cryptography]
+
+<<<<
+
+include::guide-security-quick-S7-Basic-Error-Handling[S7 Basic Error Handling]
+
+<<<<
+
+include::guide-security-quick-S8-Basic-Data-Protection[S8 Basic Data Protection]
+
+<<<<
+
+include::guide-security-quick-S9-Basic-Communication-Security[S9 Basic Communication Security]
+
+<<<<
+
+include::guide-security-quick-S10-Basic-Security-Configuration[S10 Basic Security Configuration]
+
+<<<<
+
+include::guide-security-quick-S11-Basic-Files-and-Resources-Protection[S11 Basic Files and Resources Protection]
+
+<<<<
+
+include::guide-security-quick-S12-Basic-Web-Services-Security[S12 Basic Web Services Security]
+
+<<<<
+
+include::guide-security-quick-S13-Basic-Configuration[S13 Basic Configuration]
+
+<<<<
+
+include::guide-security-quick-OWASP-Top-10-2017[OWASP Top 10 2017]
+
+<<<<
+
+include::guide-security-quick-OWASP-ASVS[OWASP Application Security Verification Standard (ASVS) v3.0.1]
+
