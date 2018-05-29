@@ -29,7 +29,20 @@ Please note, although we do support OWASP Top 10, we do not consider it to be th
 
 :toc:
 
-:leveloffset: 1
+:leveloffset: 0
+
+== Basic Requirements
+:leveloffset: 3
+include::guide-security-quick-owasp-asvs[OWASP Application Security Verification Standard (ASVS) v3.0.1]
+
+<<<<
+
+include::guide-security-quick-owasp-top-10-2017[OWASP Top 10 2017]
+
+:leveloffset: 0
+
+== Basic Solutions
+:leveloffset: 2
 
 include::guide-security-quick-s1-basic-architecture-and-design[S1 Basic Architecture and Design]
 
@@ -82,11 +95,3 @@ include::guide-security-quick-s12-basic-web-services-security[S12 Basic Web Serv
 include::guide-security-quick-s13-basic-configuration[S13 Basic Configuration]
 
 <<<<
-
-:leveloffset: 0
-
-include::guide-security-quick-owasp-asvs[OWASP Application Security Verification Standard (ASVS) v3.0.1]
-
-<<<<
-
-include::guide-security-quick-owasp-top-10-2017[OWASP Top 10 2017]
