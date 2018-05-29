@@ -1,0 +1,90 @@
+:toc: macro
+toc::[]
+:idprefix:
+:idseparator: -
+= S10 Basic Security Configuration
+This package describes basic HTTP security controls.
+
+== S10-1
+*The application accepts only a defined set of required HTTP request methods, such as GET and POST are accepted, and unused methods (e.g. TRACE, PUT, and DELETE) are explicitly blocked.*
+
+*Purpose*: Exposing more then needed just raises the attack surface.
+
+*Solution*: In Apache Tomcat, security is enforced by way of security constraints that are built into the Java Servlet specification. These are to be contained within the web.xml configuration file. Following definition works with Tomcat 7+ servers and enables only HEAD, GET, POST and PUT methods to be called.
+
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>restricted methods</web-resource-name>
+            <url-pattern>/*</url-pattern>
+            <http-method-omission>GET</http-method-omission>
+            <http-method-omission>HEAD</http-method-omission>
+            <http-method-omission>PUT</http-method-omission>
+            <http-method-omission>POST</http-method-omission>
+        </web-resource-collection>
+        <auth-constraint />
+    </security-constraint>
+
+== S10-2
+*Every HTTP response contains a content type header specifying a safe character set (e.g., UTF-8).*
+
+*Purpose*: If the response does not define the character set, the browser will try to guess it. This might open door for the attacker to try e.g. UTF-7 encoding to bypass sanitization and XSS prevention functionality.
+
+*Solution*: The fastest way to satisfy the requirement is to set following filter definition in the `web.xml` file:
+
+	<filter>
+		<filter-name>SetCharacterEncodingFilter</filter-name>
+		<filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+		<async-supported>true</async-supported>
+		<init-param>
+			<param-name>encoding</param-name>
+			<param-value>UTF-8</param-value>
+		</init-param>
+		<init-param>
+			<param-name>forceEncoding</param-name>
+			<param-value>true</param-value>
+		</init-param>
+	</filter>
+	<filter-mapping>
+		<filter-name>SetCharacterEncodingFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+
+== S10-3
+*The HTTP headers or any part of the HTTP response do not expose detailed version information of system components.*
+
+*Purpose*: Knowledge of the servers version unnecessarily supports the attacker. Knowing the version he can go to e.g. https://www.exploit-db.com/[Exploit DB] and search for known vulnerabilities and exploits.
+
+*Solution*: Make sure the servers version never appear in server responses. For Tomcat this can be done by putting following into the `server.xml` file, to the host section:
+
+	<Valve className="org.apache.catalina.valves.ErrorReportValve"
+	showReport="false" 
+	showServerInfo="false"/> 
+
+== S10-4
+*All API responses contain `X-Content-Type-Options: nosniff` and `Content-Disposition: attachment; filename="api.json"` (or other appropriate filename for the content type).*
+
+*Purpose*: Did you know that your browser might ignore the content type for the response provided by the server? It can. You would not like to download a text file and have the browser recognize it as JS (and execute), would you? This is the reason for using the X-Content-Type-Options header.
+
+With the Content-Disposition header you tell the browser to treat the downloaded file as an attachment (show the Save As dialogue) and not inline the content (show it in the browser, execute).
+
+*Solution*: `X-Content-Type-Options: nosniff` is a secure default of Spring Security.
+
+Content-Disposition header needs to be set by the dev manually when needed. This can be done by using `setHeader` method of the `HttpServletResponse` object like this:
+
+	response.setHeader("Content-Disposition", "attachment; filename=Downloaded_file.txt");
+
+== S10-5
+*Content security policy (CSPv2) is in place that helps mitigate common DOM, XSS, JSON, and JavaScript injection vulnerabilities.*
+
+*Purpose*: CSP is powerful way to implement another level of protection from common client side attacks (XSS, clickjacking, ...).
+
+*Solution*: Unfortunately is not easy to implement and different systems will require different CSP header definitions. Use the https://report-uri.com/home/generate[generator] to create a header definition to start with. Turn it on in report only mode first. Create a reporting point. Then incrementally make the header more and more strict watching the reports provided by the user agents.
+
+TODO: make an example for this based on My Thai Star app.
+
+== S10-6
+*The `X-XSS-Protection: 1; mode=block` header is in place.*
+
+*Purpose*: The X-XSS-Protection header can stop some forms of reflected Cross-Site Scripting attacks in IE and Chrome-based browsers. In fact this functionality is turned on by default. What the header definition above does additionally is turning the block mode on. The difference is, that in default configuration the browser will try to sanitize the attack vector (which, as the history has shown, can lead to XSS attacks, that would not be possible otherwise). In the blocking mode the browser will *stop the rendering of the page* if an attack is discovered.
+
+*Solution*: This is a secure default of Spring Security.

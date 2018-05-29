@@ -1,0 +1,17 @@
+:toc: macro
+toc::[]
+:idprefix:
+:idseparator: -
+= S1 Basic Architecture and Design
+
+Architecture and design plays a role as part of the Security Assurance strategy.
+
+== S1-1
+
+*All application components are identified and are known to be needed.*
+
+*Purpose:* Every library you add to the project raises the attack surface and may impact your security posture. It's not only true for framework libraries like Struts 2 (e.g. https://nvd.nist.gov/vuln/detail/CVE-2017-5638[CVE-2017-5638]) or Spring MVC (e.g. https://nvd.nist.gov/vuln/detail/CVE-2014-0054[CVE-2014-0054]). It's also true for util libraries like Apache Commons (e.g. https://nvd.nist.gov/vuln/detail/CVE-2015-7501[CVE-2015-7501] ) and others.
+
+*Solution:* Do not include any more dependencies to your project then actually needed. Always document why you need a certain library in the project, so you can remove the dependency if functionality gets deleted. 
+
+Find a solution that works best for you like writing comments in a pom.xml file, using Excel or documenting in a tool of your choice.

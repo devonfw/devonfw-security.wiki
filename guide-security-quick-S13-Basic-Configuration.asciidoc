@@ -1,0 +1,15 @@
+:toc: macro
+toc::[]
+:idprefix:
+:idseparator: -
+= S13 Basic Configuration
+This package describes configuration controls to ensure the software is up to date, hardened and secure by default if possible.
+
+== S13-1
+*System does not use libraries or frameworks with known vulnerabilities.*
+
+*Purpose*: To understand the threat of using components with known vulnerabilities please refer to the https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities[OWASP pages]. https://www.wired.com/story/equifax-breach-no-excuse/[Here] you can see how the internet articles will write about developers failure of updating critical framework libraries.
+
+*Solution*: Ensuring the system does not use libraries or frameworks with known vulnerabilities is not a one-time activity. Such security checks must run regularly. https://www.owasp.org/index.php/OWASP_Dependency_Check[OWASP Dependency Check] is the most popular open source tool that can help with that in terms of Java libraries. https://retirejs.github.io/retire.js[Retire.js] can deal with JavaScript.
+
+Consider using these tools as part of your CI/CD pipeline e.g. over https://wiki.jenkins.io/display/JENKINS/OWASP+Dependency-Check+Plugin[Jenkins plugins].

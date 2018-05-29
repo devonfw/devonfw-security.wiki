@@ -1,0 +1,1 @@
+This documentation is licensed under TODO License (CC-ND?, proprietäre Lizenz?)

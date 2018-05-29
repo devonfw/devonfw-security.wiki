@@ -1,0 +1,19 @@
+=== Application Security Quick Solution Guide
+* link:guide-security-quick-solution[Application Security Quick Solution Guide (11)]
+** link:guide-security-quick-owasp-asvs[OWASP Application Security Verification Standard (ASVS) v3.0.1]
+** link:guide-security-quick-owasp-top-10-2017[OWASP Top 10 2017]
+
+=== Basic Solutions
+* link:guide-security-quick-S1-Basic-Architecture-and-Design[S1 Basic Architecture and Design]
+* link:guide-security-quick-S2-Basic-Authentication-Security[S2 Basic Authentication Security]
+* link:guide-security-quick-S3-Basic-Session-Protection[S3-Basic Session Protection]
+* link:guide-security-quick-S4-Basic-Access-Control[S4 Basic Access Control]
+* link:guide-security-quick-S5-Basic-Input-Validation[S5 Basic Input Validation]
+* link:guide-security-quick-S6-Basic-Cryptography[S6 Basic Cryptography]
+* link:guide-security-quick-S7-Basic-Error-Handling[S7 Basic Error Handling]
+* link:guide-security-quick-S8-Basic-Data-Protection[S8 Basic Data Protection]
+* link:guide-security-quick-S9-Basic-Communication-Security[S9 Basic Communication Security]
+* link:guide-security-quick-S10-Basic-Security-Configuration[S10 Basic Security Configuration]
+* link:guide-security-quick-S11-Basic-Files-and-Resources-Protection[S11 Basic Files and Resources Protection]
+* link:guide-security-quick-S12-Basic-Web-Services-Security[S12 Basic Web Services Security]
+* link:guide-security-quick-S13-Basic-Configuration[S13 Basic Configuration]

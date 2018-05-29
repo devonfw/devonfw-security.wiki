@@ -1,0 +1,46 @@
+:toc: macro
+toc::[]
+:idprefix:
+:idseparator: -
+= S12 Basic Web Services Security
+This chapter contains basic security controls around web service protection.
+
+== S12-1
+*The same encoding style is used between the client and the server.*
+
+*Purpose*: Different encodings between client and server can have security implications and have been used in the past to bypass validation and WAFs to perform XSS attacks.
+
+*Solution*: Spring and OASP use UTF-8 on both client and server side per default.
+
+NOTE: JSON request with `Content-Type` set to `application/json` https://security.stackexchange.com/questions/82913/application-json-content-type-character-set[must not explicitly set the encoding type to UTF-8].
+
+== S12-2
+*Access to administration and management functions within the Web Service Application is limited to web service administrators.*
+
+*Purpose*: Unauthorized users accessing administration or management functions of the system can disturb the systems integrity.
+
+*Solution*: This requirement must be tested and verified by the dev team.
+
+== S12-3
+*XML or JSON schema is in place and verified before accepting input.*
+
+*Purpose*: Schema validation is the first level of defence against attacks on the application logic.
+
+*Solution*: OASP platform encourages the developers to use XML schema validation wherever possible. The problem with JSON schema is: there is no official standard yet, only implementations that base on https://github.com/everit-org/json-schema[IETF Draft proposals]. Use it based on your own risk analysis process.
+
+== S12-4
+*All input is limited to an appropriate size limit.*
+
+*Purpose*: Some e.g. DOS attacks involve sending huge payloads to the server.
+
+*Solution*: Spring Boot https://docs.spring.io/spring-boot/docs/current/api/org/springframework/boot/autoconfigure/web/MultipartProperties.html[limits the size of the request and uploaded files per default over properties]:
+
+	max-file-size specifies the maximum size permitted for uploaded files. The default is 1MB.
+	max-request-size specifies the maximum size allowed for multipart/form-data requests. The default is 10MB.
+
+== S12-5
+*SOAP based web services are compliant with Web Services-Interoperability (WS-I) Basic Profile at minimum.*
+
+*Purpose*: Web services, which do not use a library claiming compliance with the https://en.wikipedia.org/wiki/WS-I_Basic_Profile[WS-I Basic Profile] at minimum, are more likely to behave in an unforeseen way, which can lead to security issues.
+
+*Solution*: Apache CXF, used by the OASP platform, https://en.wikipedia.org/wiki/WS-I_Basic_Profile[claims compliance with the WS-I profile].
