@@ -40,9 +40,9 @@ The challenge here is, that the server side validation routines can not be teste
 
 *Purpose*: SQL injection problems arise from insufficient separation of the SQL query template from the template parametrization and happen in cases where the SQL statement is glued together using e.g. string concatenation of the SQL query and unvalidated user data. To get a good understanding about what SQL injection problems are please refer to the https://www.owasp.org/index.php/SQL_Injection[OWASP pages].
 
-*Solution*: The hibernates JPA API offers a clean way to separate the SQL code from its parametrization which can be used to handle static queries. This approach has been already accurately described in the https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer#static-queries[OASP4J documentation]. 
+*Solution*: The hibernates JPA API offers a clean way to separate the SQL code from its parametrization which can be used to handle static queries. This approach has been already accurately described in the https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer#static-queries[devonfw4J documentation]. 
 
-For dynamic queries it is advised to use QueryDSL (full SQL abstraction layer) as also described in the https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer#dynamic-queries[OASP4J documentation].
+For dynamic queries it is advised to use QueryDSL (full SQL abstraction layer) as also described in the https://github.com/oasp/oasp4j/wiki/guide-dataaccess-layer#dynamic-queries[devonfw4J documentation].
 
 As often the case in security relevant topics, no one can say with 100% confidence that both approaches will always offer SQL injection protection. For practical purposes one can safely assume, that the probability of mistakenly writing SQL injection vulnerable code using one of the mentioned approaches is negligible.
 

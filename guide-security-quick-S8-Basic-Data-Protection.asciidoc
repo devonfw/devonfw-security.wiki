@@ -25,7 +25,7 @@ NOTE: The Chrome browser ignores the `autocomplete=off` attribute. If it is expl
 
 *Purpose*: There might be a technical need to turn on request logging on the web server on any part of the application platform. Should this be the case, we will not want any sensitive data to be exposed in the application logs.
 
-*Solution*: For an explanation what sensitive data is please refer to solution S8-1. Compliance with this requirement is not be enforced by the OASP platform. The systems architects and developers must follow the rule of never using URL parameters to send sensitive data.
+*Solution*: For an explanation what sensitive data is please refer to solution S8-1. Compliance with this requirement is not be enforced by the devonfw platform. The systems architects and developers must follow the rule of never using URL parameters to send sensitive data.
 
 == S8-3
 *The application sets appropriate anti-caching headers as per the risk of the application, such as the following: `Expires: Tue, 03 Jul 2001 06:00:00 GMT ; Last-Modified: {now} GMT ; Cache-Control: no-store, no-cache, must-revalidate, max-age=0 ; Cache-Control: post-check=0, pre-check=0 ; Pragma: no-cache`*

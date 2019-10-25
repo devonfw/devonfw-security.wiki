@@ -12,7 +12,7 @@ Authentication answers the question, weather "user is who he claims to be". Focu
 *Purpose*: Misconfiguration around authentication controls may result in confidential data being exposed to anonymous users.
 
 *Solution (Java-based)*: Create a configuration class that inherits from `WebSecurityConfigurerAdapter`
- and overrides the `configure(HttpSecurity)` method. Following example is taken from the OASP sample application (class `io.oasp.application.mtsj.general.service.impl.config.BaseWebSecurityConfig`:
+ and overrides the `configure(HttpSecurity)` method. Following example is taken from the devonfw sample application (class `io.oasp.application.mtsj.general.service.impl.config.BaseWebSecurityConfig`:
 
 	String[] unsecuredResources = new String[] { "/login", "/security/*", "/services/rest/login",
 	    "/services/rest/logout", "/services/rest/dishmanagement/*", "/services/rest/imagemanagement/*",
@@ -27,7 +27,7 @@ Authentication answers the question, weather "user is who he claims to be". Focu
 This approach is a nice example how to implement authentication to be _secure by default_. Every new functionality will be automatically protected unless an explicit exception is added to `unsecuredResources` variable.
 
 of secure authentication functions.
-*Solution (xml based)*: In Java applications relying on the Spring Security framework (like OASP does) the need for authentication can be configured in the file `beans-security.xml`. Following example is taken from the OASP sample application.
+*Solution (xml based)*: In Java applications relying on the Spring Security framework (like devonfw does) the need for authentication can be configured in the file `beans-security.xml`. Following example is taken from the devonfw sample application.
 
 	<bean id="FilterSecurityInterceptor" class="org.springframework.security.web.access.intercept.FilterSecurityInterceptor">
 	  <property name="authenticationManager" ref="AuthenticationManager"/>
@@ -75,7 +75,7 @@ NOTE:
 
 *Purpose*: An attacker has the ability to bypass any security control on the client side. Because of this it is crucial to implement authentication controls on the server side.
 
-*Solution*: Secure by design. In the OASP architecture it is always the server side which is responsible for the authentication. The developers must not bypass the authentication functions in any way.
+*Solution*: Secure by design. In the devonfw architecture it is always the server side which is responsible for the authentication. The developers must not bypass the authentication functions in any way.
 
 == S2-4
 *All authentication controls fail securely.*
@@ -107,7 +107,7 @@ All sensitive information (including credentials) must only be passed in the HTT
 
 *Solution*: Prevention of username enumeration can be a tricky thing to do. Not only must the application respond to login attempts in a manner that does not reveal the information, whether the user exists or not. It must also prevent timing attacks that can reveal the information in an indirect way (see https://github.com/OWASP/railsgoat/wiki/A2-Insecure-Compare-and-Timing-Attacks[this]). Note following:
 
-* User authentication in the OASP applications is handled by Spring Security. We expect Spring to do it right.
+* User authentication in the devonfw applications is handled by Spring Security. We expect Spring to do it right.
 * Functionality like password reset or password change needs still to be implemented by the developers in a correct manner that does not leak information to the attacker.
 * It can be a challenge to implement the functionality of creating a new user account in a way that does not allow username enumeration (the app usually asks for the username in the very first dialogue window and then automatically reports whether this name is free or taken). One of the ways to tackle this problem is to:
 1. Ask for username (usually a mail).
@@ -133,7 +133,7 @@ All sensitive information (including credentials) must only be passed in the HTT
 
 *Purpose*: Rather obvious: The chain is as strong as the weakest link. The attacker will choose the easiest path to gain access to the system.
 
-*Solution*: Requirement not supported by the OASP platform, as it addresses topics of business processes and functionality of the system. Treat this as a non-functional requirement to be included in the applications design phase.
+*Solution*: Requirement not supported by the devonfw platform, as it addresses topics of business processes and functionality of the system. Treat this as a non-functional requirement to be included in the applications design phase.
 
 == S2-11
 *The changing password functionality includes the old password, the new password, and a password confirmation.*
@@ -158,14 +158,14 @@ This issue can be handled in many different ways. One of the common approaches i
 
 *Purpose*: If your password recovery mechanism is weaker then your authentication, then the attacker will use this way to gain access to your system.
 
-*Solution*: Requirement not supported by the OASP platform, as it addresses topics of business processes and functionality of the system. Treat this as a non-functional requirement to be included in the applications design phase.
+*Solution*: Requirement not supported by the devonfw platform, as it addresses topics of business processes and functionality of the system. Treat this as a non-functional requirement to be included in the applications design phase.
 
 == S2-14
 *If shared knowledge based questions (also known as "secret questions") are required, the questions do not violate privacy laws and are sufficiently strong to protect accounts from malicious recovery.*
 
 *Purpose*: If your password recovery mechanism is weaker then your authentication, then the attacker will use this way to gain access to your system.
 
-*Solution*: Requirement not supported by the OASP platform, as it addresses topics of business processes and functionality of the system. Treat this as a non-functional requirement to be included in the applications design phase.
+*Solution*: Requirement not supported by the devonfw platform, as it addresses topics of business processes and functionality of the system. Treat this as a non-functional requirement to be included in the applications design phase.
 
 == S2-15
 *Verify that measures are in place to block the use of commonly chosen passwords and weak passphrases.*

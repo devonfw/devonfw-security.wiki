@@ -4,17 +4,17 @@
 == Introduction
 *Mission*
 
-The purpose of this guide is to offer quick solutions for common application security issues for all applications based on the OASP platform. It's often the case that we need our systems to comply to certain sets of security requirements and standards. Each of these requirements needs to be understood, addressed and converted to code or project activity. We want this guide to prevent the wheel from being reinvented over and over again and to give clear hints and solutions to common security problems.
+The purpose of this guide is to offer quick solutions for common application security issues for all applications based on the devonfw platform. It's often the case that we need our systems to comply to certain sets of security requirements and standards. Each of these requirements needs to be understood, addressed and converted to code or project activity. We want this guide to prevent the wheel from being reinvented over and over again and to give clear hints and solutions to common security problems.
 
 *Is this guide for me?*
 
-All presented examples are based on the OASP Java and JavaScript platform. Projects using this platform can benefit and accelerate their activity by using this guide the most. Projects not using the OASP platform, but relying on the Spring framework, can still find plenty of working examples. Projects not using the Spring framework or Java language might still find it interesting to see what security requirements and standards are about.
+All presented examples are based on the devonfw Java and JavaScript platform. Projects using this platform can benefit and accelerate their activity by using this guide the most. Projects not using the devonfw platform, but relying on the Spring framework, can still find plenty of working examples. Projects not using the Spring framework or Java language might still find it interesting to see what security requirements and standards are about.
 
 *NOTE*
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in http://www.ietf.org/rfc/rfc2119.txt[RFC 2119].
 
-We use the expression "secure by design" to indicate, that the solution to the requirement is covered by the OASP platform or language itself. It usually never means (unless stated otherwise), that the platform/language guarantees the requirement to be always satisfied. The developer can try to fight the frameworks or bypass the language features. "Secure by design" means, that the natural solution given by the environment mitigates the security threat.
+We use the expression "secure by design" to indicate, that the solution to the requirement is covered by the devonfw platform or language itself. It usually never means (unless stated otherwise), that the platform/language guarantees the requirement to be always satisfied. The developer can try to fight the frameworks or bypass the language features. "Secure by design" means, that the natural solution given by the environment mitigates the security threat.
 
 *Content*
 

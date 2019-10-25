@@ -21,7 +21,7 @@ This package describes file and resources protection controls.
 * https://www.owasp.org/index.php/Testing_for_Local_File_Inclusion[local file inclusion]
 * https://www.owasp.org/index.php/Command_Injection[OS command injection]
 
-*Solution*: This is not something the OASP platform can help with. Solution to this problem lies in the hands of system developers, who must use strong whitelisting/sanitization approaches when dealing with file paths, file names and content of untrusted data.
+*Solution*: This is not something the devonfw platform can help with. Solution to this problem lies in the hands of system developers, who must use strong whitelisting/sanitization approaches when dealing with file paths, file names and content of untrusted data.
 
 == S11-3
 *Files obtained from untrusted sources are scanned by antivirus scanners to prevent upload of known malicious content.*
@@ -62,4 +62,4 @@ Description of the full scope of integration details is outside the scope of thi
 
 *Purpose*: For example - you should not use Flash because of more https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=adobe+flash[than 1000 reasons].
 
-*Solution*: The OASP platform does not rely on any non-W3C technologies and the dev team should not use them either.
+*Solution*: The devonfw platform does not rely on any non-W3C technologies and the dev team should not use them either.

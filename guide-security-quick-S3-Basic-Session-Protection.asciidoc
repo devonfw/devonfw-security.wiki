@@ -15,7 +15,7 @@ This chapter is about the session protection. Some modern approaches for web app
 
 *Purpose*: Don't design and implement session management yourself. We've seen it many times. People end up repeating same security issues over and over again. And proper session management is less trivial than it looks.
 
-*Solution*: Secure by design. The OASP platform and Spring Security relies on the JEEs default session management implementation (for all web applications and API that are not stateless/session-less).
+*Solution*: Secure by design. The devonfw platform and Spring Security relies on the JEEs default session management implementation (for all web applications and API that are not stateless/session-less).
 
 == S3-2
 *The session is invalidated when the user logs out.*
@@ -54,7 +54,7 @@ The session timeout must always be set to a reasonable amount of time and never 
 
 *Purpose*: Session ids are highly sensitive, as they allow to access the system in a similar fashion the credentials do. They must not be disclosed in URLs (sometimes the system administrators need to log them out), error messages (they land in logs) or logs themself. 
 
-*Solution*: This is a secure default of the OASP platform, yet still this can be broken by the developers actions. The developer must ideally never access the sessions id (`HttpSession.getId()`) for any reason. In cases where the application stores all requests content in a log file, the logs must exclude the session cookie.
+*Solution*: This is a secure default of the devonfw platform, yet still this can be broken by the developers actions. The developer must ideally never access the sessions id (`HttpSession.getId()`) for any reason. In cases where the application stores all requests content in a log file, the logs must exclude the session cookie.
 
 == S3-6
 *Successful authentication and re-authentication generates a new session and session id.*

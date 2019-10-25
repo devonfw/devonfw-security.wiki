@@ -56,7 +56,7 @@ Additionally annotations like `@PermitAll` and `@DenyAll` can be used, to allow 
 
 *Purpose*: Access control must be made on two levels: functional (as described in S4-2) and data (S4-3). The user might be able to e.g. edit blog data, but he still must not be able to edit data he's not the owner of. This problem is closely related to the problem of insecure direct object references. Refer to the (https://www.owasp.org/index.php/Testing_for_Insecure_Direct_Object_References_%28OTG-AUTHZ-004%29[OWASP pages]) for more information.
 
-*Solution*: This requirement is not addressed by the OASP platform (yet). In case a need exists to protect direct object references in the system (different objects are accessible for different user groups), it needs to be custom implemented and tested.
+*Solution*: This requirement is not addressed by the devonfw platform (yet). In case a need exists to protect direct object references in the system (different objects are accessible for different user groups), it needs to be custom implemented and tested.
 
 NOTE: The proper solution of the problem of insecure direct object references are secure direct object references (access control rights are checked), NOT indirect object references (parameters contain some kind of a secret) as some pages might suggest.
 
@@ -77,7 +77,7 @@ NOTE: The proper solution of the problem of insecure direct object references ar
 - stack trace revealing technical system information,
 - other.
 
-*Solution*: We expect the OASP access control mechanisms as described in S4-1 together with 
+*Solution*: We expect the devonfw access control mechanisms as described in S4-1 together with 
 S6.1 (system error handling) to allow applications to fail securely.
 
 == S4-6
@@ -272,4 +272,4 @@ The client adds the CSRF token to all requests in oasp-security-service.service.
 
 *Purpose*: Context-sensitive authorisation can take multiple parameters into account like e.g. the location of the user making the request to the system (if the location is not the office network, deny access). This is all nice, as long as a simple parameter tampering cannot bypass this control.
 
-*Solution*: The OASP platform currently does not support context-sensitive authorisation.
+*Solution*: The devonfw platform currently does not support context-sensitive authorisation.

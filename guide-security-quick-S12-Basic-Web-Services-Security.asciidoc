@@ -10,7 +10,7 @@ This chapter contains basic security controls around web service protection.
 
 *Purpose*: Different encodings between client and server can have security implications and have been used in the past to bypass validation and WAFs to perform XSS attacks.
 
-*Solution*: Spring and OASP use UTF-8 on both client and server side per default.
+*Solution*: Spring and devonfw use UTF-8 on both client and server side per default.
 
 NOTE: JSON request with `Content-Type` set to `application/json` https://security.stackexchange.com/questions/82913/application-json-content-type-character-set[must not explicitly set the encoding type to UTF-8].
 
@@ -26,7 +26,7 @@ NOTE: JSON request with `Content-Type` set to `application/json` https://securit
 
 *Purpose*: Schema validation is the first level of defence against attacks on the application logic.
 
-*Solution*: OASP platform encourages the developers to use XML schema validation wherever possible. The problem with JSON schema is: there is no official standard yet, only implementations that base on https://github.com/everit-org/json-schema[IETF Draft proposals]. Use it based on your own risk analysis process.
+*Solution*: devonfw platform encourages the developers to use XML schema validation wherever possible. The problem with JSON schema is: there is no official standard yet, only implementations that base on https://github.com/everit-org/json-schema[IETF Draft proposals]. Use it based on your own risk analysis process.
 
 == S12-4
 *All input is limited to an appropriate size limit.*
@@ -43,4 +43,4 @@ NOTE: JSON request with `Content-Type` set to `application/json` https://securit
 
 *Purpose*: Web services, which do not use a library claiming compliance with the https://en.wikipedia.org/wiki/WS-I_Basic_Profile[WS-I Basic Profile] at minimum, are more likely to behave in an unforeseen way, which can lead to security issues.
 
-*Solution*: Apache CXF, used by the OASP platform, https://en.wikipedia.org/wiki/WS-I_Basic_Profile[claims compliance with the WS-I profile].
+*Solution*: Apache CXF, used by the devonfw platform, https://en.wikipedia.org/wiki/WS-I_Basic_Profile[claims compliance with the WS-I profile].
